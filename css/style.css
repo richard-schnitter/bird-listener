@@ -205,6 +205,7 @@ body.listening { background: #000; }
 .bird .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
 .bird .buttons .button { margin: 0; }
 .button.strike { color: var(--rust); background: transparent; }
+.reference-note { font-size: 0.8rem; margin: 0.6rem 0 0; }
 
 .removed { list-style: none; margin: 0; padding: 0; }
 .removed li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }

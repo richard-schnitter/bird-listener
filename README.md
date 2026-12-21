@@ -74,5 +74,9 @@ browser to keep the screen awake and goes black to save battery.
   `LICENSE-BirdBox-Live.txt`).
 - ONNX Runtime Web (MIT) and Leaflet (BSD 2-Clause) in `vendor/`.
 - Map tiles and data: © OpenStreetMap contributors.
+- Reference calls are fetched from iNaturalist when asked for: recordings its
+  users shared under Creative Commons licences, credited where they play.
+- Illustrations (`illustrations/index.json`) are public-domain plates on
+  Wikimedia Commons, credited on each picture.
 - Species photos are loaded from the BirdNET taxonomy's image service and credited
   under each photo.

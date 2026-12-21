@@ -33,6 +33,44 @@ async function loadPlates() {
   return plates;
 }
 
+// Reference calls: recordings that people shared on iNaturalist under a Creative
+// Commons licence, looked up by species when the button is tapped.
+const INAT = 'https://api.inaturalist.org/v1';
+const references = new Map();   // scientific name -> Promise<[{ url, credit, page }]>
+
+function referenceCalls(sci) {
+  if (references.has(sci)) return references.get(sci);
+  const job = (async () => {
+    const json = async url => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`iNaturalist answered ${res.status}`);
+      return res.json();
+    };
+    // iNaturalist may know the species under a newer name: only an exact match of
+    // the name, or of the name it was found by, counts
+    const taxa = await json(`${INAT}/taxa?${new URLSearchParams({ q: sci, rank: 'species', is_active: 'true', per_page: '5' })}`);
+    const taxon = (taxa.results || []).find(t => t.name === sci || t.matched_term === sci);
+    if (!taxon) return [];
+    const found = await json(`${INAT}/observations?${new URLSearchParams({
+      taxon_id: taxon.id, sounds: 'true', quality_grade: 'research',
+      sound_license: 'cc0,cc-by,cc-by-nc,cc-by-sa,cc-by-nc-sa', order_by: 'votes', per_page: '6',
+    })}`);
+    const out = [];
+    for (const o of found.results || []) {
+      const sound = (o.sounds || []).find(s => s.file_url && s.license_code);
+      if (!sound) continue;
+      const credit = (sound.attribution || '')
+        .replace(/^\(c\)\s*/i, '© ')
+        .replace(/,?\s*(some|no) rights reserved\s*\(([^)]+)\)\s*$/i, ', $2');
+      out.push({ url: sound.file_url, credit: credit || sound.license_code.toUpperCase(), page: `https://www.inaturalist.org/observations/${o.id}` });
+    }
+    return out;
+  })();
+  job.catch(() => references.delete(sci));
+  references.set(sci, job);
+  return job;
+}
+
 const HINT = 'Keep this page open: the screen stays on by itself. Lay the phone face up with nothing over the microphone.';
 const NO_WAKE = 'This browser cannot keep the screen on. Set your phone\'s screen timeout to its longest setting first: listening stops when the screen locks.';
 
@@ -613,6 +651,7 @@ function tagOf(bird) {
 }
 
 const PLAY = '▶ Play what was heard';
+const REFERENCE = '♪ Reference call';
 
 function birdCard(bird, record, total) {
   const at = t => (record.source === 'file' ? clock(t) : time(record.startedAt + t * 1000));
@@ -649,8 +688,10 @@ function birdCard(bird, record, total) {
       <div class="timeline-ends"><span>${esc(at(0))}</span><span>${esc(at(total))}</span></div>
       <div class="buttons">
         ${bird.clipAt != null ? `<button class="button small play" data-index="${bird.index}">${PLAY}</button>` : ''}
+        <button class="button small reference" data-sci="${esc(bird.sci)}">${REFERENCE}</button>
         <button class="button small strike" data-index="${bird.index}">Not this bird</button>
       </div>
+      <p class="reference-note muted" hidden></p>
     </div>
   </article>`;
 }
@@ -813,9 +854,50 @@ async function showResults(kind, id) {
 function stopClip() {
   if (!player) return;
   player.audio.pause();
-  URL.revokeObjectURL(player.audio.src);
-  player.button.textContent = PLAY;
+  if (player.audio.src.startsWith('blob:')) URL.revokeObjectURL(player.audio.src);
+  player.button.textContent = player.label;
   player = null;
+}
+
+/** Play a recording of the species from iNaturalist; each tap after a stop plays the next one. */
+async function playReference(button) {
+  const record = shown.record, same = player?.button === button;
+  stopClip();
+  if (same) return;
+  const note = button.closest('.bird').querySelector('.reference-note');
+  const say = html => { note.hidden = false; note.innerHTML = html; };
+  button.textContent = 'Looking…';
+  let list;
+  try {
+    list = await referenceCalls(button.dataset.sci);
+  } catch (err) {
+    console.warn('Reference call:', err);
+    if (button.isConnected) {
+      button.textContent = REFERENCE;
+      say('The reference call could not be fetched. Check the internet connection and try again.');
+    }
+    return;
+  }
+  if (shown?.record !== record || !button.isConnected) return;
+  if (!list.length) {
+    button.textContent = 'No reference call found';
+    button.disabled = true;
+    return;
+  }
+  stopClip();
+  const n = (+button.dataset.next || 0) % list.length, ref = list[n];
+  button.dataset.next = n + 1;
+  const audio = new Audio(ref.url);
+  player = { audio, button, label: REFERENCE };
+  button.textContent = '■ Stop';
+  say(`Reference ${n + 1} of ${list.length}: ${esc(ref.credit)}, on <a href="${esc(ref.page)}" target="_blank" rel="noopener">iNaturalist</a>.`
+    + (list.length > 1 ? ' Tap again for another recording.' : ''));
+  audio.addEventListener('ended', () => { if (player?.audio === audio) stopClip(); });
+  audio.play().catch(() => {
+    if (player?.audio !== audio) return;
+    stopClip();
+    say('That recording could not be played on this phone. Tap again for another one.');
+  });
 }
 
 async function playClip(button) {
@@ -839,7 +921,7 @@ async function playClip(button) {
   }
   if (!wav) { button.textContent = 'No clip was kept'; button.disabled = true; return; }
   const audio = new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
-  player = { audio, button };
+  player = { audio, button, label: PLAY };
   button.textContent = '■ Stop';
   audio.addEventListener('ended', () => { if (player?.audio === audio) stopClip(); });
   audio.play().catch(() => stopClip());
@@ -877,9 +959,10 @@ async function strike(index, on, button) {
 
 $('view-results').addEventListener('click', e => {
   if (!shown) return;
-  const button = e.target.closest('button[data-index]');
+  const button = e.target.closest('button[data-index], button.reference');
   if (!button) return;
-  if (button.classList.contains('play')) playClip(button);
+  if (button.classList.contains('reference')) playReference(button);
+  else if (button.classList.contains('play')) playClip(button);
   else if (button.classList.contains('strike')) strike(+button.dataset.index, true, button);
   else if (button.classList.contains('restore')) strike(+button.dataset.index, false, button);
 });
