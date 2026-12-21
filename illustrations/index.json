@@ -1,1 +1,30 @@
-{}
+{
+  "Columba guinea": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ColumbaPhaeonotaDavies.jpg?width=640",
+    "credit": "C. G. Finch-Davies, 1912 · public domain"
+  },
+  "Bostrychia hagedash": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hadada_Davies.jpg?width=640",
+    "credit": "C. G. Finch-Davies, 1910 · public domain"
+  },
+  "Turdus olivaceus": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Turdus_olivaceus00.jpg?width=640",
+    "credit": "C. G. Finch-Davies, 1912 · public domain"
+  },
+  "Cinnyris chalybeus": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnyris_chalybeus_Keulemans.jpg?width=640",
+    "credit": "J. G. Keulemans, 1880 · public domain"
+  },
+  "Nectarinia famosa": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Nectarinia_famosa_Keulemans.jpg?width=640",
+    "credit": "J. G. Keulemans, 1880 · public domain"
+  },
+  "Lybius torquatus": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lybius_torquatus_1838.jpg?width=640",
+    "credit": "N. Huet and J. G. Prêtre, 1838 · public domain"
+  },
+  "Ploceus velatus": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ploceus_velatus_1838.jpg?width=640",
+    "credit": "A. Smith, Zoology of South Africa, 1838 · public domain"
+  }
+}
