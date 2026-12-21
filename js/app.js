@@ -18,6 +18,21 @@ const photoUrl = sci => `https://birdnet.cornell.edu/taxonomy/api/image/${encode
 const BLANK = 'data:image/svg+xml,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#5d6a62"><ellipse cx="250" cy="295" rx="125" ry="85" transform="rotate(-14 250 295)"/><circle cx="345" cy="215" r="54"/><path d="M388 196l58 20-56 18zM160 300l-104-34 26 78z"/></svg>');
 
+// Illustrations: illustrations/index.json lists the species that have one, as
+//   "<scientific name>": { "src": "<file in illustrations/, or an https address>", "credit": "<who made it, licence>" }
+// A species that is not listed gets its photo.
+let plates = null;
+async function loadPlates() {
+  if (plates) return plates;
+  try {
+    const res = await fetch('illustrations/index.json');
+    plates = res.ok ? await res.json() : {};
+  } catch {
+    return {};          // no connection: photos this time, and try again next time
+  }
+  return plates;
+}
+
 const HINT = 'Keep this page open: the screen stays on by itself. Lay the phone face up with nothing over the microphone.';
 const NO_WAKE = 'This browser cannot keep the screen on. Set your phone\'s screen timeout to its longest setting first: listening stops when the screen locks.';
 
@@ -606,13 +621,21 @@ function birdCard(bird, record, total) {
     const left = Math.min(99, 100 * a / total), width = Math.max(0.8, 100 * (b - a + 3) / total);
     return `<i style="left:${left.toFixed(2)}%;width:${Math.min(100 - left, width).toFixed(2)}%"></i>`;
   }).join('');
-  const credit = creditLine(bird.credit);
+  const credit = creditLine(bird.credit), photo = credit ? `Photo: ${credit}` : '';
   const other = bird.en && bird.en !== bird.name ? ` · ${esc(bird.en)}` : '';
-  return `<article class="bird">
-    <figure>
+  const plate = plates?.[bird.sci];
+  const picture = plate
+    ? `<figure class="plate">
+      <img src="${esc(/^https:/.test(plate.src) ? plate.src : `illustrations/${plate.src}`)}" alt="${esc(bird.name)}" loading="lazy"
+        data-photo="${esc(photoUrl(bird.sci))}" data-photo-credit="${esc(photo)}">
+      ${plate.credit ? `<figcaption>Illustration: ${esc(plate.credit)}</figcaption>` : ''}
+    </figure>`
+    : `<figure>
       <img src="${esc(photoUrl(bird.sci))}" alt="${esc(bird.name)}" loading="lazy">
-      ${credit ? `<figcaption>Photo: ${esc(credit)}</figcaption>` : ''}
-    </figure>
+      ${photo ? `<figcaption>${esc(photo)}</figcaption>` : ''}
+    </figure>`;
+  return `<article class="bird">
+    ${picture}
     <div class="body">
       <h3>${esc(bird.name)}</h3>
       <p class="sci">${esc(bird.sci)}${other}</p>
@@ -728,11 +751,21 @@ function renderResults() {
     ? birds.map(b => birdCard(b, record, total)).join('')
     : `<div class="empty"><strong>Quiet out there</strong>${quiet}</div>`;
   for (const img of $('birds').querySelectorAll('img')) {
-    img.addEventListener('error', () => {
+    img.addEventListener('error', function failed() {
+      const caption = img.nextElementSibling;
+      if (img.dataset.photo) {
+        // The illustration did not load: the photo instead
+        img.parentElement.classList.remove('plate');
+        if (img.dataset.photoCredit && caption) caption.textContent = img.dataset.photoCredit; else caption?.remove();
+        img.src = img.dataset.photo;
+        delete img.dataset.photo;
+        return;
+      }
+      img.removeEventListener('error', failed);
       img.src = BLANK;
       img.classList.add('blank');
-      img.nextElementSibling?.remove();
-    }, { once: true });
+      caption?.remove();
+    });
   }
 
   const others = [...animals, ...sounds];
@@ -757,6 +790,7 @@ async function showResults(kind, id) {
     if (record) localize(record);
   }
   if (!record) { location.hash = ''; return; }
+  await loadPlates();
   shown = { record };
   renderResults();
   show('results');

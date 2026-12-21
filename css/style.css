@@ -152,6 +152,9 @@ body.listening { background: #000; }
 .bird figure { margin: 0; position: relative; background: var(--line); aspect-ratio: 3 / 2; }
 .bird img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bird img.blank { object-fit: contain; padding: 18%; opacity: 0.45; }
+/* An illustration is shown whole, on paper, not cropped like a photo */
+.bird figure.plate { background: #f7f3e7; }
+.bird figure.plate img { object-fit: contain; padding: 0.6rem; }
 .bird figcaption {
   position: absolute; right: 0; bottom: 0; max-width: 100%;
   padding: 0.15rem 0.5rem; border-top-left-radius: 8px;
