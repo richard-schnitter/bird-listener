@@ -31,7 +31,11 @@
       </div>
       <label class="check">
         <input type="checkbox" id="use-location" checked>
-        <span>Use my location to rule out birds that don't live here</span>
+        <span>Use my location: it rules out birds that don't live here and puts the session on the map</span>
+      </label>
+      <label class="check" id="share-row" hidden>
+        <input type="checkbox" id="share-new" checked>
+        <span>Share this session with <b id="share-group"></b></span>
       </label>
       <button id="primary" class="button primary" disabled>Checking…</button>
       <div id="progress" class="progress" hidden><i></i></div>
@@ -39,9 +43,38 @@
     </section>
 
     <section aria-labelledby="past">
-      <h2 id="past">Past sessions</h2>
+      <div class="heading-row">
+        <h2 id="past">Sessions</h2>
+        <a href="#map" class="button small">Map</a>
+      </div>
       <ul id="sessions" class="sessions"></ul>
       <p id="no-sessions" class="muted">Nothing yet. Your first session will show up here.</p>
+      <p id="feed-note" class="muted" hidden></p>
+    </section>
+
+    <section class="panel" id="group-panel" aria-labelledby="group-heading" hidden>
+      <h2 id="group-heading">Birding with friends</h2>
+      <div id="group-none">
+        <p class="muted">Start a group and send a friend the invite link. You then see each other's sessions and birds on one map, and either of you can remove a bird the app got wrong.</p>
+        <label class="field">Your name
+          <input id="my-name" maxlength="40" autocomplete="given-name">
+        </label>
+        <label class="field">A name for the group
+          <input id="group-name" maxlength="60" placeholder="Garden birders">
+        </label>
+        <button id="group-create" class="button">Start a group</button>
+        <p class="muted">Been invited? Open the invite link on this phone.</p>
+      </div>
+      <div id="group-in" hidden>
+        <p class="group-title"><strong id="group-title"></strong><span class="muted" id="group-me"></span></p>
+        <div class="row">
+          <button id="group-invite" class="button">Invite a friend</button>
+          <button id="group-rename" class="button">Change my name</button>
+        </div>
+        <input id="group-link" class="link" readonly hidden aria-label="Invite link">
+        <p class="actions left"><button id="group-leave" class="button danger small">Leave the group</button></p>
+      </div>
+      <p id="group-status" class="status" role="status"></p>
     </section>
 
     <details class="panel quiet">
@@ -55,7 +88,10 @@
     </details>
 
     <footer class="colophon">
-      <p>Sound is analysed on this phone and never uploaded. Bird identification by
+      <p>Sound is analysed on this phone. Nothing leaves it unless you share a session with a group:
+        then the list of species, the session's place on the map and a three-second clip of each
+        animal are kept online (Google Firebase) for whoever has the group's invite link.</p>
+      <p>Bird identification by
         <a href="https://birdnet.cornell.edu/" target="_blank" rel="noopener">BirdNET</a>
         (Cornell Lab of Ornithology and Chemnitz University of Technology).</p>
     </footer>
@@ -83,12 +119,53 @@
       <p class="lead" id="result-lead"></p>
     </header>
     <p id="result-notes" class="notes" hidden></p>
+    <p id="result-error" class="status error" role="status" hidden></p>
     <div id="birds" class="birds"></div>
     <section id="others" hidden>
       <h2>Also picked up</h2>
       <p id="other-list" class="chips"></p>
     </section>
+    <section id="removed" hidden>
+      <h2>Removed as wrong</h2>
+      <ul id="removed-list" class="removed"></ul>
+    </section>
+    <section id="share-box" class="panel" hidden>
+      <p id="share-state"></p>
+      <button id="share-toggle" class="button small"></button>
+    </section>
     <p class="actions"><button id="delete" class="button danger">Delete this session</button></p>
+  </main>
+
+  <!-- Map -->
+  <main id="view-map" class="view" hidden>
+    <a href="#" class="back">‹ All sessions</a>
+    <header class="masthead">
+      <p class="eyebrow" id="map-eyebrow">Map</p>
+      <h1>Where they were heard</h1>
+      <p class="lead" id="map-lead"></p>
+    </header>
+    <label class="field inline">Show
+      <select id="map-bird"><option value="">every bird</option></select>
+    </label>
+    <div id="map" class="map"></div>
+    <p id="map-note" class="muted"></p>
+  </main>
+
+  <!-- An invite link was opened -->
+  <main id="view-join" class="view" hidden>
+    <a href="#" class="back">‹ Home</a>
+    <header class="masthead">
+      <p class="eyebrow">Invitation</p>
+      <h1 id="join-title">Join a group</h1>
+      <p class="lead" id="join-lead"></p>
+    </header>
+    <section class="panel" id="join-form" hidden>
+      <label class="field">Your name
+        <input id="join-name" maxlength="40" autocomplete="given-name">
+      </label>
+      <button id="join-go" class="button primary">Join</button>
+      <p id="join-status" class="status" role="status"></p>
+    </section>
   </main>
 
   <script type="module" src="js/app.js"></script>

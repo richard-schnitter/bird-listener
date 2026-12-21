@@ -22,7 +22,7 @@ export class Session {
    * @param {{ plannedSeconds?: number, source: 'mic'|'file', fileName?: string,
    *           location?: {lat:number, lon:number}|null, geo?: object|null }} opts
    */
-  constructor({ plannedSeconds = null, source, fileName = null, location = null, geo = null }) {
+  constructor({ plannedSeconds = null, source, fileName = null, location = null, spot = null, geo = null }) {
     this.record = {
       id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
       startedAt: Date.now(),
@@ -30,7 +30,8 @@ export class Session {
       plannedSeconds,
       source,
       fileName,
-      location,
+      location,                // rounded to about a kilometre: what the species filter used
+      spot,                    // { lat, lon, acc }: where the phone was, for the map
       status: 'running',       // running | done | stopped | interrupted | failed
       audioSeconds: 0,
       windows: 0,
@@ -184,13 +185,18 @@ export function bouts(times, gap = 15) {
   return out;
 }
 
-/** Birds first, the most often heard on top; then the other animals; sounds apart. */
+/**
+ * Birds first, the most often heard on top; then the other animals; sounds apart.
+ * Species someone marked as wrongly named (`removed`) are listed on their own.
+ */
 export function summarize(record) {
-  const all = Object.values(record.species).map(s => ({ ...s, bouts: bouts(s.times) }));
+  const all = Object.values(record.species).map(s => ({ ...s, bouts: s.bouts || bouts(s.times) }));
   const byHeard = (a, b) => b.bouts.length - a.bouts.length || b.times.length - a.times.length || b.best - a.best;
+  const kept = all.filter(s => !s.removed);
   return {
-    birds: all.filter(s => s.group === 'Aves').sort(byHeard),
-    animals: all.filter(s => s.group !== 'Aves' && s.group !== 'Sound').sort(byHeard),
-    sounds: all.filter(s => s.group === 'Sound').sort(byHeard),
+    birds: kept.filter(s => s.group === 'Aves').sort(byHeard),
+    animals: kept.filter(s => s.group !== 'Aves' && s.group !== 'Sound').sort(byHeard),
+    sounds: kept.filter(s => s.group === 'Sound').sort(byHeard),
+    removed: all.filter(s => s.removed).sort(byHeard),
   };
 }

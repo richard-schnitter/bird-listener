@@ -3,7 +3,7 @@
  * is one (so an update arrives at once) and from the cache when there is none.
  * The model files are not handled here: the page keeps them itself (js/engine.js).
  */
-const VERSION = 'bird-listener-app-v1';
+const VERSION = 'bird-listener-app-v2';
 const SHELL = [
   './',
   'index.html',
@@ -11,6 +11,9 @@ const SHELL = [
   'icon.svg',
   'css/style.css',
   'js/app.js',
+  'js/config.js',
+  'js/cloud.js',
+  'js/map.js',
   'js/engine.js',
   'js/session.js',
   'js/recorder.js',
@@ -22,6 +25,8 @@ const SHELL = [
   'vendor/onnxruntime-web/ort.wasm.min.mjs',
   'vendor/onnxruntime-web/ort-wasm-simd-threaded.mjs',
   'vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm',
+  'vendor/leaflet/leaflet.js',
+  'vendor/leaflet/leaflet.css',
 ];
 
 self.addEventListener('install', event => {

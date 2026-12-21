@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Bird Listener's shared database.
+//
+// There are no accounts. A group is a document whose id is a long random code,
+// and that code is the key: whoever has it (from the invite link) can read the
+// group's sessions, add their own, mark a bird as wrongly named and put it back.
+// Nobody can list the groups, so a code cannot be found by looking.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function text(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    match /groups/{group} {
+      allow get: if true;
+      allow list, update, delete: if false;
+      allow create: if group.matches('^[a-z0-9]{24}$')
+        && request.resource.data.keys().hasOnly(['name', 'createdAt', 'createdBy'])
+        && text(request.resource.data.name, 60)
+        && text(request.resource.data.createdBy, 40)
+        && request.resource.data.createdAt is int;
+
+      // One listening session: who, when, where, and the species heard
+      match /sessions/{session} {
+        allow read, delete: if true;
+        allow create, update: if session.matches('^[a-z0-9]{6,24}$')
+          && request.resource.data.keys().hasOnly(
+               ['owner', 'ownerName', 'startedAt', 'seconds', 'planned', 'status', 'lat', 'lon', 'acc', 'updatedAt', 'species'])
+          && text(request.resource.data.owner, 40)
+          && text(request.resource.data.ownerName, 40)
+          && request.resource.data.startedAt is int
+          && request.resource.data.seconds is number
+          && request.resource.data.updatedAt is int
+          && request.resource.data.species is map
+          && request.resource.data.species.size() <= 300
+          && (!('lat' in request.resource.data)
+              || (request.resource.data.lat is number && request.resource.data.lon is number));
+      }
+
+      // The three seconds in which a species was clearest (a WAV file)
+      match /clips/{clip} {
+        allow get, delete: if true;
+        allow list: if false;
+        allow create, update: if clip.matches('^[a-z0-9]{6,24}_[0-9]{1,6}$')
+          && request.resource.data.keys().hasOnly(['wav'])
+          && request.resource.data.wav is bytes
+          && request.resource.data.wav.size() <= 400000;
+      }
+    }
+  }
+}

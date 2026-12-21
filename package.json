@@ -9,6 +9,7 @@
     "serve": "node tools/serve.mjs"
   },
   "devDependencies": {
+    "leaflet": "^1.9.4",
     "onnxruntime-web": "1.30.0"
   }
 }
