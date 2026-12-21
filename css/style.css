@@ -1,0 +1,180 @@
+/* Bird Listener: a field notebook on paper, and a dark screen while it listens. */
+
+:root {
+  --paper: #f4f1e8;
+  --card: #fbfaf5;
+  --ink: #1e2622;
+  --soft: #5d6a62;
+  --line: #d9d4c3;
+  --moss: #2f6b4a;
+  --moss-ink: #ffffff;
+  --rust: #a2472c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151a17;
+    --card: #1d2420;
+    --ink: #e9e6da;
+    --soft: #9aa69e;
+    --line: #2f3933;
+    --moss: #7fc79b;
+    --moss-ink: #0f1512;
+    --rust: #e08a6d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+
+.view {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.1rem 3rem;
+}
+
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; }
+h1 { font-size: 2.1rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0.7rem; }
+p { margin: 0.5rem 0; }
+a { color: var(--moss); }
+
+.masthead { padding: 0.6rem 0 0.4rem; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); margin: 0 0 0.3rem; }
+.lead { color: var(--soft); font-size: 1.05rem; margin-top: 0.5rem; }
+.muted { color: var(--soft); font-size: 0.92rem; }
+
+/* ---------- panels and controls ---------- */
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem;
+  margin-top: 1.2rem;
+}
+.panel h2 { margin-top: 0; }
+.panel.quiet { background: transparent; }
+.panel summary { cursor: pointer; font-weight: 600; }
+.panel .button { margin-top: 0.6rem; }
+
+.durations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.durations input { position: absolute; opacity: 0; pointer-events: none; }
+.durations span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 3.4rem; padding: 0.3rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  font-weight: 600; text-align: center; cursor: pointer;
+}
+.durations small { font-weight: 400; font-size: 0.7rem; color: var(--soft); }
+.durations input:checked + span { background: var(--moss); border-color: var(--moss); color: var(--moss-ink); }
+.durations input:checked + span small { color: inherit; opacity: 0.85; }
+.durations input:focus-visible + span { outline: 2px solid var(--moss); outline-offset: 2px; }
+
+.check { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.9rem 0; font-size: 0.95rem; cursor: pointer; }
+.check input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--moss); flex: none; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.9rem; padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--ink);
+  font: 600 1rem var(--sans); cursor: pointer; text-decoration: none;
+}
+.button:disabled { opacity: 0.55; cursor: default; }
+.button.primary { width: 100%; min-height: 3.4rem; background: var(--moss); border-color: var(--moss); color: var(--moss-ink); font-size: 1.1rem; }
+.button.danger { color: var(--rust); background: transparent; }
+.button.small { min-height: 2.3rem; padding: 0.3rem 0.8rem; font-size: 0.9rem; }
+
+.progress { height: 6px; border-radius: 3px; background: var(--line); margin-top: 0.8rem; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--moss); transition: width 0.2s; }
+.status { min-height: 1.4rem; font-size: 0.9rem; color: var(--soft); }
+.status.error { color: var(--rust); }
+
+/* ---------- past sessions ---------- */
+
+.sessions { list-style: none; margin: 0; padding: 0; }
+.sessions a {
+  display: block; padding: 0.8rem 0; border-top: 1px solid var(--line);
+  color: inherit; text-decoration: none;
+}
+.sessions li:last-child a { border-bottom: 1px solid var(--line); }
+.sessions strong { font-family: var(--serif); font-size: 1.05rem; }
+.sessions span { display: block; color: var(--soft); font-size: 0.9rem; }
+
+.colophon { margin-top: 2.5rem; font-size: 0.8rem; color: var(--soft); }
+
+/* ---------- listening: black, so an OLED screen draws almost nothing ---------- */
+
+body.listening { background: #000; }
+.night {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #8d968f;
+  padding-top: 2rem;
+}
+.live { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0; }
+.dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #c2553a; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+.countdown { font: 300 4.6rem/1 var(--sans); font-variant-numeric: tabular-nums; color: #c9cfc9; margin: 0.6rem 0 0.2rem; }
+.night-sub { font-size: 0.9rem; margin: 0; }
+.meter { width: 9rem; height: 4px; border-radius: 2px; background: #1c211e; margin: 1.4rem 0; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: #5d8f70; transition: width 0.15s; }
+.heard-count { font-family: var(--serif); font-size: 1.25rem; color: #c9cfc9; margin: 0; }
+.heard-list { list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.95rem; min-height: 4.5rem; }
+.night-note { color: #c98a52; font-size: 0.9rem; max-width: 22rem; }
+.button.ghost { background: transparent; border-color: #333a35; color: #c9cfc9; margin-top: 1.2rem; }
+.night-hint { font-size: 0.8rem; max-width: 20rem; margin-top: 1.6rem; color: #6c756e; }
+
+/* ---------- results ---------- */
+
+.back { display: inline-block; padding: 0.4rem 0; text-decoration: none; font-weight: 600; }
+.notes { font-size: 0.9rem; color: var(--soft); border-left: 3px solid var(--line); padding-left: 0.8rem; }
+
+.birds { display: grid; gap: 1rem; margin-top: 1.2rem; }
+.bird {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.bird figure { margin: 0; position: relative; background: var(--line); aspect-ratio: 3 / 2; }
+.bird img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bird img.blank { object-fit: contain; padding: 18%; opacity: 0.45; }
+.bird figcaption {
+  position: absolute; right: 0; bottom: 0; max-width: 100%;
+  padding: 0.15rem 0.5rem; border-top-left-radius: 8px;
+  background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 0.65rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bird .body { padding: 0.9rem 1rem 1rem; }
+.bird h3 { font-size: 1.35rem; }
+.bird .sci { font-style: italic; color: var(--soft); margin: 0.1rem 0 0.6rem; font-size: 0.92rem; }
+.bird .facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.9rem; margin: 0; }
+.bird .facts b { font-weight: 600; }
+.tag { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 99px; border: 1px solid currentColor; font-size: 0.75rem; font-weight: 600; }
+.tag.sure { color: var(--moss); }
+.tag.likely { color: var(--soft); }
+.tag.maybe { color: var(--rust); }
+
+.timeline { position: relative; height: 10px; border-radius: 5px; background: var(--line); margin: 0.8rem 0 0.2rem; overflow: hidden; }
+.timeline i { position: absolute; top: 0; bottom: 0; min-width: 3px; background: var(--moss); border-radius: 2px; }
+.timeline-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bird .play { margin-top: 0.7rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips span { border: 1px solid var(--line); border-radius: 99px; padding: 0.2rem 0.7rem; font-size: 0.88rem; }
+.empty { text-align: center; padding: 2rem 1rem; color: var(--soft); border: 1px dashed var(--line); border-radius: 14px; }
+.empty strong { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); margin-bottom: 0.3rem; }
+.actions { margin-top: 2rem; text-align: center; }

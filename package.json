@@ -1,0 +1,14 @@
+{
+  "name": "bird-listener",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leave your phone outside; come back to a list of the birds it heard.",
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/vendor.mjs && node tools/fetch-models.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "1.30.0"
+  }
+}

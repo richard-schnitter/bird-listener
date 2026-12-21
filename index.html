@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird Listener</title>
+  <meta name="description" content="Leave your phone outside; come back to a list of the birds it heard.">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Home -->
+  <main id="view-home" class="view">
+    <header class="masthead">
+      <p class="eyebrow">Field notebook</p>
+      <h1>Bird Listener</h1>
+      <p class="lead">Leave your phone outside. Come back to a list of who was singing.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="new-session">
+      <h2 id="new-session">New session</h2>
+      <div class="durations" role="radiogroup" aria-label="How long to listen">
+        <label><input type="radio" name="minutes" value="1"><span>1 min<small>quick test</small></span></label>
+        <label><input type="radio" name="minutes" value="15"><span>15 min</span></label>
+        <label><input type="radio" name="minutes" value="30" checked><span>30 min</span></label>
+        <label><input type="radio" name="minutes" value="60"><span>60 min</span></label>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="use-location" checked>
+        <span>Use my location to rule out birds that don't live here</span>
+      </label>
+      <button id="primary" class="button primary" disabled>Checking…</button>
+      <div id="progress" class="progress" hidden><i></i></div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="past">
+      <h2 id="past">Past sessions</h2>
+      <ul id="sessions" class="sessions"></ul>
+      <p id="no-sessions" class="muted">Nothing yet. Your first session will show up here.</p>
+    </section>
+
+    <details class="panel quiet">
+      <summary>Analyse a recording instead</summary>
+      <p class="muted">Already have a recording, say from your phone's voice recorder? The app can go through it the same way.</p>
+      <label class="button">
+        Choose an audio file
+        <input type="file" id="file" accept="audio/*,.flac,.wav,.mp3,.m4a,.ogg" hidden>
+      </label>
+      <button id="sample" class="button">Try the 2-minute sample</button>
+    </details>
+
+    <footer class="colophon">
+      <p>Sound is analysed on this phone and never uploaded. Bird identification by
+        <a href="https://birdnet.cornell.edu/" target="_blank" rel="noopener">BirdNET</a>
+        (Cornell Lab of Ornithology and Chemnitz University of Technology).</p>
+    </footer>
+  </main>
+
+  <!-- Listening -->
+  <main id="view-listen" class="view night" hidden>
+    <p class="live"><i class="dot"></i><span id="listen-title">Listening</span></p>
+    <p id="countdown" class="countdown">30:00</p>
+    <p id="listen-sub" class="night-sub"></p>
+    <div class="meter" aria-hidden="true"><i id="level"></i></div>
+    <p id="heard-count" class="heard-count">No birds yet</p>
+    <ul id="heard-list" class="heard-list"></ul>
+    <p id="listen-note" class="night-note"></p>
+    <button id="stop" class="button ghost">Stop and show results</button>
+    <p class="night-hint" id="listen-hint">Keep this page open: the screen stays on by itself. Lay the phone face up with nothing over the microphone.</p>
+  </main>
+
+  <!-- Results -->
+  <main id="view-results" class="view" hidden>
+    <a href="#" class="back">‹ All sessions</a>
+    <header class="masthead">
+      <p class="eyebrow" id="result-eyebrow"></p>
+      <h1 id="result-title"></h1>
+      <p class="lead" id="result-lead"></p>
+    </header>
+    <p id="result-notes" class="notes" hidden></p>
+    <div id="birds" class="birds"></div>
+    <section id="others" hidden>
+      <h2>Also picked up</h2>
+      <p id="other-list" class="chips"></p>
+    </section>
+    <p class="actions"><button id="delete" class="button danger">Delete this session</button></p>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "v3": {
+    "model": {
+      "path": "v3/birdnet-v3.onnx",
+      "size": 68058418,
+      "sha256": "fa5611f56f8f84c0f36d6a40aed1e21e3abcf67340779dca084f4cccab8d1231"
+    },
+    "labels": {
+      "path": "v3/labels.json",
+      "size": 483348,
+      "sha256": "b284451b0d914335e1e0013c01f58a8dbbd2be63e7b7fb07c548c907cde0d317"
+    },
+    "names": {
+      "de": {
+        "path": "v3/names/de.json",
+        "size": 199130,
+        "sha256": "6554a737226843b93b386ee262dfdc63415e4d03e1aeff3ba5b9db3fddbb9229"
+      },
+      "es": {
+        "path": "v3/names/es.json",
+        "size": 207022,
+        "sha256": "035746d186da1f26e8e0528fa33fbdbd413bc0f149a2d906fbfacd1323c26ada"
+      },
+      "fr": {
+        "path": "v3/names/fr.json",
+        "size": 211212,
+        "sha256": "8b4cf2c9cce44484c973afc81376c1de739db3694bdc587595455630562e6fd0"
+      },
+      "pt": {
+        "path": "v3/names/pt.json",
+        "size": 199338,
+        "sha256": "8109b1ed4890a291e6c5597ab324b092a228393c1cc6e23b95261b18b6ab8246"
+      },
+      "nl": {
+        "path": "v3/names/nl.json",
+        "size": 190678,
+        "sha256": "ff88bb946bf0f1eee7a55634ae2c8cbe97676a73b3983b20682f12281ae9228a"
+      },
+      "pl": {
+        "path": "v3/names/pl.json",
+        "size": 209460,
+        "sha256": "235946f8157339df03a2e1aac86e719e691464d0644fd2025d79c7f55d245e80"
+      },
+      "ru": {
+        "path": "v3/names/ru.json",
+        "size": 377309,
+        "sha256": "2875fbf4aecbd0f7026273c1a969fb0b7d7013179420dd31851038de94a36fcf"
+      },
+      "ja": {
+        "path": "v3/names/ja.json",
+        "size": 281564,
+        "sha256": "b39822fc0be3011919ba88813b9ba2a534a2231f63c0fd2273f99f4d807705d6"
+      },
+      "cs": {
+        "path": "v3/names/cs.json",
+        "size": 220695,
+        "sha256": "a4ea79292432421ecfed48be1b68b73b2638165cd118e959622a4d7c009b98d8"
+      },
+      "tr": {
+        "path": "v3/names/tr.json",
+        "size": 223577,
+        "sha256": "bcbcea40b66b063131de6f5c94c4495e25c1330b51ccc8ff59b6e1eb20d52326"
+      },
+      "sv": {
+        "path": "v3/names/sv.json",
+        "size": 183312,
+        "sha256": "16b15a3788b2ff8f1e592791069dc5d6c8d58ea2c3ef238763c568fe0aade6b5"
+      },
+      "da": {
+        "path": "v3/names/da.json",
+        "size": 186221,
+        "sha256": "87ee805dccb43f351ea6e1abf60a7d3de6d5ae8ef7c58d9f04669b6f2854cb34"
+      },
+      "fi": {
+        "path": "v3/names/fi.json",
+        "size": 180298,
+        "sha256": "22b5f5649746920c97c96724ed1606c066fef71e8f05be0a2707162371b2ccdf"
+      },
+      "it": {
+        "path": "v3/names/it.json",
+        "size": 125854,
+        "sha256": "5a39a432db02bfd34403711d2e3d294d5f442453f51f8961ac8df00af4f03a17"
+      },
+      "zh-CN": {
+        "path": "v3/names/zh-CN.json",
+        "size": 152152,
+        "sha256": "eccf98ae06cd5d2c00296d28c70b865fc8d81c9087623d200da7599d33bcf8bc"
+      },
+      "no": {
+        "path": "v3/names/no.json",
+        "size": 158903,
+        "sha256": "98a728167d666fc0b541a8aa984f7ac339ed7199501dbfb937f484fae5b01e47"
+      },
+      "uk": {
+        "path": "v3/names/uk.json",
+        "size": 356090,
+        "sha256": "cad878b54fabdb13ab18ff40b993dd88cc022f20a565d065dcfbccebc6b7afd8"
+      },
+      "sr": {
+        "path": "v3/names/sr.json",
+        "size": 214472,
+        "sha256": "8d030b091c7e104c6e7caca54a0099db658510b1674b02675ca5e763877232c6"
+      },
+      "ca": {
+        "path": "v3/names/ca.json",
+        "size": 210297,
+        "sha256": "f140ddafb2a9fd4b0a3bb07b6a38c23fce90bff555a1b232a0d79dc339529027"
+      },
+      "bg": {
+        "path": "v3/names/bg.json",
+        "size": 405409,
+        "sha256": "0f1c55d4af1d4e4e8d8243973e584c8d433c46d6f471c0f9c5ca0fcfad763657"
+      },
+      "sk": {
+        "path": "v3/names/sk.json",
+        "size": 206476,
+        "sha256": "276e2a0793a686fbb8fde7075afe61c7a8715ceb24f58dafaab0ccb8c76a397d"
+      },
+      "es_ES": {
+        "path": "v3/names/es_ES.json",
+        "size": 195194,
+        "sha256": "f46b9480257773c7d4dd6c7e5ecac9184a1bc713458b75868069383702ff0fbc"
+      },
+      "es_MX": {
+        "path": "v3/names/es_MX.json",
+        "size": 195973,
+        "sha256": "ca21c5de9cdf2701dc7fb50f0119069c7b547ec862c9314a1648c44f8b7ae8e9"
+      },
+      "es_EC": {
+        "path": "v3/names/es_EC.json",
+        "size": 194701,
+        "sha256": "7c03d259779ad2f314007cedf7cc5645c019408ec18859abf10a8962c2037d2b"
+      },
+      "hr": {
+        "path": "v3/names/hr.json",
+        "size": 186405,
+        "sha256": "cace98ac1119b08c8d5d7055e218625b3eeb373ab7236e1a8b2ec2ea820c9501"
+      },
+      "lt": {
+        "path": "v3/names/lt.json",
+        "size": 210175,
+        "sha256": "b0bfbb65b0a0f3e26560254018781d371a8cd92dfdb770e6294498ee77972e9c"
+      },
+      "fa": {
+        "path": "v3/names/fa.json",
+        "size": 222851,
+        "sha256": "5ec28885a14b9c62158a7519eb348e8e52c1585163e6d54ab31ea4a9a7df1d07"
+      },
+      "cy": {
+        "path": "v3/names/cy.json",
+        "size": 155369,
+        "sha256": "88b3af536597f90f100884bbdabc8bd377d5c05cf73e9a5da2ca44b78a281c69"
+      },
+      "et": {
+        "path": "v3/names/et.json",
+        "size": 139546,
+        "sha256": "8c931a7cf782e74b5e691fe92c160360db387284cd81f8d731978acd24f1e4f8"
+      }
+    },
+    "credits": {
+      "path": "v3/credits.json",
+      "size": 506604,
+      "sha256": "8d137455a4696711edca248d04a20bc6754b5e85e8c45d92a864ba01a2ae036f"
+    },
+    "name": "BirdNET+ V3.0 Global 10K",
+    "sampleRate": 32000,
+    "input": "input",
+    "output": "predictions",
+    "species": 10064
+  },
+  "geo": {
+    "model": {
+      "path": "geo/geomodel-v4.onnx",
+      "size": 9891358,
+      "sha256": "2fb2e30c276dbc67015d1b89e2daf8726525a3bc834ee9d641650846e15b6641"
+    },
+    "index": {
+      "path": "geo/index.json",
+      "size": 71871,
+      "sha256": "dd9e1f5a9029bb1265acc7412165b142e279466f2a3c865495115ac7b8a15a86"
+    },
+    "name": "BirdNET+ Geomodel V4.0",
+    "input": "input",
+    "output": "probabilities",
+    "sessionConfig": {
+      "session.disable_quant_qdq": "1"
+    }
+  },
+  "sample": {
+    "file": {
+      "path": "sample/soundscape.flac",
+      "size": 2180388,
+      "sha256": "50c09b9e683cfdf81c40a522c3d86317419a714591f073d80c2101f390527526"
+    }
+  }
+}

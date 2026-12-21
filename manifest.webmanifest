@@ -1,0 +1,13 @@
+{
+  "name": "Bird Listener",
+  "short_name": "Bird Listener",
+  "description": "Leave your phone outside; come back to a list of the birds it heard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
